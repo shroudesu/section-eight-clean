@@ -1,0 +1,83 @@
+{
+  "name": "section-eight-clean",
+  "version": "0.1.1",
+  "description": "Section Eight Clean — очистка кэша",
+  "main": "main.js",
+  "author": "Section Eight",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/shroudesu/section-eight-clean.git"
+  },
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --x64",
+    "pack": "electron-builder --dir",
+    "release": "electron-builder --win --x64 --publish always"
+  },
+  "build": {
+    "appId": "com.sectioneight.clean",
+    "productName": "Section Eight Clean",
+    "asar": true,
+    "electronLanguages": [
+      "ru"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "shroudesu",
+      "repo": "section-eight-clean",
+      "releaseType": "release"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "styles.css",
+      "renderer.js",
+      "icons.js",
+      "assets/newlogo.ico",
+      "assets/wallpaper.jpg"
+    ],
+    "win": {
+      "icon": "assets/newlogo.ico",
+      "requestedExecutionLevel": "requireAdministrator",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "Section Eight Clean",
+      "installerIcon": "assets/newlogo.ico",
+      "uninstallerIcon": "assets/newlogo.ico",
+      "installerHeader": "build/installerHeader.bmp",
+      "installerSidebar": "build/installerSidebar.bmp",
+      "language": "1049",
+      "include": "build/installer.nsh"
+    },
+    "compression": "maximum"
+  },
+  "devDependencies": {
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
+  }
+}

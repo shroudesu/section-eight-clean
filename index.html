@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Section Eight Clean</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <!-- Фон -->
+    <div class="bg">
+      <div class="bg-image" id="customBackground"></div>
+      <div class="bg-glow g1"></div>
+      <div class="bg-glow g2"></div>
+      <div class="bg-glow g3"></div>
+      <div class="grain"></div>
+    </div>
+
+    <!-- Ручки ресайза -->
+    <div class="rz rz-n" data-dir="n"></div>
+    <div class="rz rz-s" data-dir="s"></div>
+    <div class="rz rz-w" data-dir="w"></div>
+    <div class="rz rz-e" data-dir="e"></div>
+    <div class="rz rz-nw" data-dir="nw"></div>
+    <div class="rz rz-ne" data-dir="ne"></div>
+    <div class="rz rz-sw" data-dir="sw"></div>
+    <div class="rz rz-se" data-dir="se"></div>
+
+    <!-- Заголовок -->
+    <header class="titlebar">
+      <div class="traffic">
+        <button class="dot dot-close" id="btnClose" title="Закрыть">
+          <svg viewBox="0 0 8 8"><path d="M2 2l4 4M6 2L2 6"/></svg>
+        </button>
+        <button class="dot dot-min" id="btnMin" title="Свернуть">
+          <svg viewBox="0 0 8 8"><path d="M2 4h4"/></svg>
+        </button>
+        <button class="dot dot-max" id="btnMax" title="Развернуть">
+          <svg viewBox="0 0 8 8"><path d="M2 2h4v4H2z"/></svg>
+        </button>
+      </div>
+      <div class="brand-mini">SECTION <span>EIGHT</span> CLEAN</div>
+      <div class="titlebar-right">
+        <div class="status">
+          <span class="status-dot"></span>
+          <span id="statusText">v0.1.1 beta</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Сцена -->
+    <main class="stage" id="stage">
+      <!-- Главная -->
+      <section class="page active" data-page="home">
+        <div class="page-head">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span> ОБЗОР СИСТЕМЫ</div>
+            <h1>Хранилище</h1>
+            <p class="lede">Загруженность всех дисков компьютера.</p>
+          </div>
+        </div>
+
+        <div class="function-search" id="functionSearch">
+          <div class="function-search-field">
+            <svg class="function-search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.6"/><path d="m16 16 4.2 4.2"/></svg>
+            <input id="functionSearchInput" type="search" autocomplete="off" spellcheck="false" placeholder="Найти функцию или раздел…" aria-label="Поиск функций и разделов" aria-controls="functionSearchResults" aria-expanded="false">
+            <button id="clearFunctionSearch" class="function-search-clear" type="button" aria-label="Очистить поиск" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8M12 4 4 12"/></svg></button>
+          </div>
+          <div class="function-search-results" id="functionSearchResults" role="listbox" aria-label="Результаты поиска" hidden></div>
+        </div>
+
+        <div class="glass machine-card">
+          <button class="machine-avatar" id="changeAvatar" type="button" title="Нажмите, чтобы изменить аватар" aria-label="Изменить аватар компьютера">
+            <span class="avatar-fallback" id="avatarFallback" aria-hidden="true">
+              <svg class="iconify iconify--mdi" data-icon="mdi:account" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+            </span>
+            <img id="machineAvatar" alt="" hidden>
+            <span class="avatar-edit" aria-hidden="true">+</span>
+          </button>
+          <input id="avatarInput" type="file" accept="image/*" hidden>
+          <div class="machine-copy">
+            <span class="machine-kicker">ЭТОТ КОМПЬЮТЕР</span>
+            <strong id="computerName">Определяем имя…</strong>
+            <span class="machine-caption">Локальная система хранения</span>
+          </div>
+          <div class="machine-status"><i></i><span>ЛОКАЛЬНОЕ УСТРОЙСТВО</span></div>
+        </div>
+
+        <div class="storage-dashboard">
+          <section class="storage-section">
+            <div class="section-head storage-section-head">
+              <div class="section-title">ХРАНИЛИЩЕ <span class="count" id="storageCount">—</span></div>
+            </div>
+            <div class="glass hero">
+            <div class="hero-eyebrow"><span class="live-dot"></span> ОБЩИЙ ЗАПАС <span class="hero-live">LIVE</span></div>
+            <div class="hero-ring">
+              <svg viewBox="0 0 120 120">
+                <defs>
+                  <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" style="stop-color:var(--accent)"/>
+                    <stop offset="55%" style="stop-color:var(--accent-strong)"/>
+                    <stop offset="100%" style="stop-color:var(--accent-strong)"/>
+                  </linearGradient>
+                </defs>
+                <circle class="ring-track" cx="60" cy="60" r="50"/>
+                <circle class="ring-ticks" cx="60" cy="60" r="43"/>
+                <circle class="ring-fill" id="ringFill" cx="60" cy="60" r="50"/>
+              </svg>
+              <div class="ring-label">
+                <b><span id="heroPct">—</span>%</b>
+                <span>ОБЩАЯ ЗАГРУЖЕННОСТЬ</span>
+              </div>
+            </div>
+            <div class="hero-value">
+              <span id="totalUsed">—</span>
+              <span class="hero-unit">занято</span>
+            </div>
+            <div class="hero-sub" id="totalSub">Считываем диски…</div>
+            <div class="hero-legend" id="heroLegend"></div>
+            </div>
+          </section>
+
+          <section class="drive-section">
+            <div class="section-head">
+              <div class="section-title">ДИСКИ <span class="count" id="driveCount">—</span></div>
+              <button class="btn btn-ghost" id="refreshDrives">
+                <span class="ico" data-icon="refresh"></span>
+                <span>Обновить</span>
+              </button>
+            </div>
+
+            <div class="drive-grid home-drive-grid" id="driveGrid"></div>
+            <div class="empty-state" id="driveEmpty" hidden>
+              <div class="ico" data-icon="hard-drive"></div>
+              <div>Не удалось получить данные о дисках</div>
+              <small>Попробуйте обновить</small>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- Очистка -->
+      <section class="page" data-page="clean">
+        <div class="page-head">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span> ОЧИСТКА</div>
+            <h1>Очистка системы</h1>
+            <p class="lede">Выберите раздел, чтобы быстро найти нужные данные.</p>
+          </div>
+        </div>
+
+        <nav class="clean-category-tabs" id="cleanCategoryTabs" aria-label="Категории очистки">
+          <button class="clean-category-tab active" data-category="windows" aria-pressed="true">
+            <span class="ico" data-icon="wind"></span><span>Windows</span><b data-category-count="windows">—</b>
+          </button>
+          <button class="clean-category-tab" data-category="browsers" aria-pressed="false">
+            <span class="ico" data-icon="browser"></span><span>Браузеры</span><b data-category-count="browsers">—</b>
+          </button>
+          <button class="clean-category-tab" data-category="graphics" aria-pressed="false">
+            <span class="ico" data-icon="cpu"></span><span>Графика</span><b data-category-count="graphics">—</b>
+          </button>
+          <button class="clean-category-tab" data-category="personal" aria-pressed="false">
+            <span class="ico" data-icon="folder"></span><span>Личные папки</span><b data-category-count="personal">—</b>
+          </button>
+          <button class="clean-category-tab" data-category="advanced" aria-pressed="false">
+            <span class="ico" data-icon="triangle-exclamation-point"></span><span>Расширенные</span><b data-category-count="advanced">—</b>
+          </button>
+        </nav>
+        <div class="advanced-clean-notice" id="advancedCleanNotice" hidden>
+          <span class="ico" data-icon="info"></span>
+          <span>Тут кэш запуска, загрузок обновлений и диагностика. Первые запуски приложений могут быть медленнее, журналы и отчёты будут удалены. Параметры загрузчика Windows не меняются; очищенные обновления могут скачаться снова.</span>
+        </div>
+
+        <div class="section-head">
+          <div class="section-title"><span id="cleanCategoryTitle">WINDOWS</span> <span class="count" id="cleanCount">—</span></div>
+          <div class="section-note">
+            <button class="btn btn-ghost" id="selectAll">Выбрать все</button>
+            <button class="btn btn-ghost" id="rescan">
+              <span class="ico" data-icon="refresh"></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="glass clean-panel">
+          <div class="clean-list" id="cleanList"></div>
+          <div class="clean-footer">
+            <div>
+              <div class="clean-total-label">ОБЪЁМ К ОЧИСТКЕ</div>
+              <div class="clean-total-value" id="cleanTotal">—</div>
+              <div class="clean-total-sub" id="cleanTotalSub">загрузка категорий…</div>
+            </div>
+            <div class="clean-actions">
+              <button class="btn btn-primary" id="cleanBtn" disabled>
+                <span class="ico" data-icon="sparkles"></span>
+                <span>Очистить выбранное</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="notice glass">
+          <span class="ico" data-icon="info"></span>
+          <div><b>Проверьте список перед запуском.</b> Для каждой очистки появится подтверждение. В «Расширенных» собраны действия, которые могут удалить диагностику или замедлить первые запуски приложений. В браузерах удаляется только кэш — история, cookies, пароли и закладки сохраняются.</div>
+        </div>
+      </section>
+
+      <!-- Оптимизация -->
+      <section class="page" data-page="optimization">
+        <div class="page-head">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span> ОПТИМИЗАЦИЯ</div>
+            <h1>Игровой режим</h1>
+            <p class="lede">Пока доступна установка фирменных обоев.</p>
+          </div>
+        </div>
+
+        <article class="game-boost-card glass">
+          <div class="game-boost-art">
+            <img src="assets/wallpaper.jpg" alt="Обои Section Eight Crew">
+            <div class="game-boost-overlay"></div>
+            <div class="game-boost-mark"><span>SECTION EIGHT CREW</span><strong>+777 <i>FPS</i></strong></div>
+          </div>
+          <div class="game-boost-bottom">
+            <div>
+              <div class="game-boost-title">Обои Section Eight</div>
+              <div class="game-boost-note">Надпись «+777 FPS» — часть оформления, без изменения производительности.</div>
+            </div>
+            <button class="btn btn-primary" id="setWallpaper">
+              <span class="ico" data-icon="image"></span><span>Установить обои</span>
+            </button>
+          </div>
+        </article>
+
+        <article class="glass setting-card optimization-setting-card">
+          <div class="setting-head">
+            <div class="setting-ico" data-icon="activity"></div>
+            <div class="setting-head-text">
+              <h2>Пункт «Завершить задачу»</h2>
+              <p>Контекстное меню значков приложений на панели задач Windows</p>
+            </div>
+          </div>
+          <label class="setting-row switch-row" id="taskbarEndTaskRow">
+            <div class="setting-text">
+              <div class="setting-name">Показывать «Завершить задачу»</div>
+              <div class="setting-desc" id="taskbarEndTaskDescription" aria-live="polite">Проверяем состояние Windows…</div>
+            </div>
+            <input type="checkbox" class="switch-input" id="taskbarEndTaskSwitch" disabled aria-label="Показывать пункт «Завершить задачу» в меню панели задач">
+            <span class="switch"><i></i></span>
+          </label>
+        </article>
+      </section>
+
+      <!-- Настройки -->
+      <section class="page" data-page="settings">
+        <div class="page-head">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span> НАСТРОЙКИ</div>
+            <h1>Интерфейс</h1>
+            <p class="lede">Визуальные параметры программы.</p>
+          </div>
+        </div>
+
+        <div class="settings-grid">
+          <div class="glass setting-card">
+            <div class="setting-head">
+              <div class="setting-ico" data-icon="palette"></div>
+              <div class="setting-head-text">
+                <h2>Внешний вид</h2>
+                <p>Цветовые схемы и эффекты</p>
+              </div>
+            </div>
+            <div class="setting-row">
+              <div class="setting-text">
+                <div class="setting-name">Цветовая схема</div>
+                <div class="setting-desc">Стальной · Тёплый · Холодный</div>
+              </div>
+              <div class="swatches" role="group" aria-label="Акцентный цвет">
+                <button class="swatch swatch-steel is-on" data-theme="steel" aria-label="Стальной" aria-pressed="true"></button>
+                <button class="swatch swatch-warm" data-theme="warm" aria-label="Тёплый" aria-pressed="false"></button>
+                <button class="swatch swatch-cold" data-theme="cold" aria-label="Холодный" aria-pressed="false"></button>
+              </div>
+            </div>
+            <div class="setting-row">
+              <div class="setting-text">
+                <div class="setting-name">Фоновое изображение</div>
+                <div class="setting-desc" id="backgroundName">Выберите изображение с компьютера</div>
+              </div>
+              <div class="background-actions">
+                <input id="backgroundInput" type="file" accept="image/*" hidden>
+                <button class="btn btn-ghost background-choose" id="chooseBackground" type="button">Выбрать</button>
+                <button class="btn btn-ghost background-clear" id="clearBackground" type="button" title="Сбросить фон" aria-label="Сбросить фон">×</button>
+              </div>
+            </div>
+            <div class="setting-row">
+              <div class="setting-text">
+                <div class="setting-name">Непрозрачность окна</div>
+                <div class="setting-desc">Чем ниже значение, тем виднее фон за приложением</div>
+              </div>
+              <div class="range-control">
+                <input type="range" min="65" max="100" step="1" value="100" id="windowOpacity" aria-label="Непрозрачность окна">
+                <b id="windowOpacityValue">100%</b>
+              </div>
+            </div>
+            <div class="setting-row">
+              <div class="setting-text">
+                <div class="setting-name">Размытие изображения</div>
+                <div class="setting-desc">Мягкость пользовательского фона</div>
+              </div>
+              <div class="range-control">
+                <input type="range" min="0" max="100" step="1" value="18" id="backgroundBlur" aria-label="Размытие фонового изображения">
+                <b id="backgroundBlurValue">3.6px</b>
+              </div>
+            </div>
+            <div class="setting-row">
+              <div class="setting-text">
+                <div class="setting-name">Размытие окон</div>
+                <div class="setting-desc">Стеклянный эффект карточек и панелей</div>
+              </div>
+              <div class="range-control">
+                <input type="range" min="0" max="100" step="1" value="62" id="glassStrength" aria-label="Размытие окон">
+                <b id="glassStrengthValue">14.9px</b>
+              </div>
+            </div>
+            <div class="setting-row">
+              <div class="setting-text">
+                <div class="setting-name">Размытие верхней шапки</div>
+                <div class="setting-desc">Отдельная настройка области заголовка</div>
+              </div>
+              <div class="range-control">
+                <input type="range" min="0" max="100" step="1" value="48" id="headerBlur" aria-label="Размытие верхней шапки">
+                <b id="headerBlurValue">13.4px</b>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass setting-card">
+            <div class="setting-head">
+              <div class="setting-ico" data-icon="settings"></div>
+              <div class="setting-head-text">
+                <h2>Поведение</h2>
+                <p>Анимации и уведомления</p>
+              </div>
+            </div>
+            <label class="setting-row switch-row">
+              <div class="setting-text">
+                <div class="setting-name">Уменьшить движение</div>
+                <div class="setting-desc">Отключить плавные анимации</div>
+              </div>
+              <input type="checkbox" class="switch-input" id="reduceMotion">
+              <span class="switch"><i></i></span>
+            </label>
+            <label class="setting-row switch-row">
+              <div class="setting-text">
+                <div class="setting-name">Уведомления</div>
+                <div class="setting-desc">Показывать тосты после очистки</div>
+              </div>
+              <input type="checkbox" class="switch-input" id="showNotifications" checked>
+              <span class="switch"><i></i></span>
+            </label>
+          </div>
+
+          <div class="glass setting-card about-card">
+            <div class="setting-head">
+              <div class="setting-ico" data-icon="info"></div>
+              <div class="setting-head-text">
+                <h2>О программе</h2>
+                <p>Section Eight Clean</p>
+              </div>
+              <span class="chip" id="versionChip">1.0.0</span>
+            </div>
+            <div class="about-rows">
+              <div class="about-row"><span>Версия</span><b id="aboutVersion">1.0.0</b></div>
+              <div class="about-row"><span>Electron</span><b id="aboutElectron">—</b></div>
+              <div class="about-row"><span>Платформа</span><b id="aboutPlatform">—</b></div>
+              <div class="about-row"><span>Сборка</span><b>Release</b></div>
+            </div>
+            <div class="community-links">
+              <span>СООБЩЕСТВО</span>
+              <div>
+                <button class="social-button" data-community="discord" aria-label="Discord" title="Discord">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.7 5.3a18 18 0 0 0-4.4-1.4l-.5 1.1a16 16 0 0 0-5.6 0l-.5-1.1a18 18 0 0 0-4.4 1.4C1.5 9.5.7 13.6 1.1 17.7a18 18 0 0 0 5.4 2.7l1.2-1.9-1.9-.9.5-.4c3.6 1.7 7.7 1.7 11.3 0l.5.4-1.9.9 1.2 1.9a18 18 0 0 0 5.4-2.7c.5-4.8-.8-8.9-3.1-12.4ZM8.7 14.8c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg>
+                </button>
+                <button class="social-button" data-community="telegram" aria-label="Telegram" title="Telegram">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.7 3.4 18.4 20c-.2 1.2-.9 1.5-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L5.8 13.5.9 12c-1.1-.3-1.1-1 .2-1.5L20.2 3c.9-.3 1.7.2 1.5.4Z"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="about-foot">
+              <span class="live-dot small"></span> SECTION EIGHT · MONOCHROME IRON
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Док -->
+    <div class="dock-wrap" id="dockWrap">
+      <button class="dock-toggle" id="dockToggle" type="button" aria-label="Скрыть вкладки" aria-controls="dock" aria-expanded="true" title="Скрыть вкладки">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 7.5 5 5 5-5"/></svg>
+      </button>
+      <nav class="dock" id="dock">
+        <div class="dock-glider" id="glider"></div>
+        <button class="tab active" data-tab="home" aria-selected="true">
+          <span class="ico" data-icon="home"></span>
+          <span class="lbl">Главная</span>
+        </button>
+        <button class="tab" data-tab="clean" aria-selected="false">
+          <span class="ico" data-icon="sparkles"></span>
+          <span class="lbl">Очистка</span>
+        </button>
+        <button class="tab" data-tab="optimization" aria-selected="false">
+          <span class="ico" data-icon="gamepad"></span>
+          <span class="lbl">Оптимизация</span>
+        </button>
+        <button class="tab" data-tab="settings" aria-selected="false">
+          <span class="ico" data-icon="settings"></span>
+          <span class="lbl">Настройки</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Вуаль перехода -->
+    <div class="veil" id="veil">
+      <img class="veil-frame" id="veilFrame" alt="" aria-hidden="true" hidden>
+      <div class="veil-inner">
+        <div class="veil-mark">SECTION <b>EIGHT</b> CLEAN</div>
+        <div class="veil-sub" id="veilSub">ПЕРЕХОД</div>
+        <div class="veil-track"><div class="veil-fill" id="veilFill"></div></div>
+      </div>
+    </div>
+
+    <!-- Модальное окно очистки -->
+    <div class="modal-layer" id="modalLayer" aria-hidden="true">
+      <div class="modal glass" role="dialog" aria-modal="true">
+        <div class="modal-head">
+          <div class="modal-badge busy" id="modalBadge">
+            <span class="ico" data-icon="sparkles"></span>
+          </div>
+          <div class="modal-titles">
+            <div class="eyebrow" id="modalEyebrow">ОЧИСТКА</div>
+            <h2 id="modalTitle">Подготовка…</h2>
+          </div>
+          <div class="modal-pct" id="modalPct">0%</div>
+        </div>
+
+        <div class="progress" id="modalProgress">
+          <div class="progress-fill" id="modalFill"></div>
+        </div>
+        <div class="modal-status">
+          <span class="ico" data-icon="activity"></span>
+          <span id="modalStatus">Сканирование выбранных категорий…</span>
+          <span class="current" id="modalCurrent"></span>
+        </div>
+
+        <div class="modal-stats">
+          <div class="modal-stat"><b id="statDeleted">0</b><span>обработано</span></div>
+          <div class="modal-stat"><b id="statFreed">0 Б</b><span>освобождено</span></div>
+          <div class="modal-stat"><b id="statSkipped">0</b><span>пропущено</span></div>
+        </div>
+
+        <div class="log-head">
+          <span>ЖУРНАЛ ОЧИСТКИ</span>
+          <span id="logCount">0 строк</span>
+        </div>
+        <pre class="log" id="log"></pre>
+
+        <div class="modal-actions">
+          <button class="btn btn-ghost" id="copyLogs">
+            <span class="ico" data-icon="copy"></span>
+            <span>Скопировать логи</span>
+          </button>
+          <button class="btn btn-primary" id="doneBtn" disabled>Готово</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Предупреждение перед потенциально важным удалением -->
+    <div class="modal-layer confirm-layer" id="confirmLayer" aria-hidden="true">
+      <section class="confirm-modal glass" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle">
+        <div class="modal-head">
+          <div class="modal-badge warning" id="confirmBadge">
+            <span class="ico" data-icon="triangle-exclamation-point"></span>
+          </div>
+          <div class="modal-titles">
+            <div class="eyebrow">ПРОВЕРЬТЕ ВЫБОР</div>
+            <h2 id="confirmTitle">Перед очисткой</h2>
+          </div>
+        </div>
+        <p class="confirm-lede">Некоторые выбранные элементы могут быть важны или потребовать повторной загрузки:</p>
+        <div class="confirm-items" id="confirmItems"></div>
+        <div class="confirm-actions">
+          <button class="btn btn-ghost" id="cancelClean">Отмена</button>
+          <button class="btn btn-primary" id="confirmClean">Продолжить</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- Тост -->
+    <div class="toast" id="toast">
+      <span class="ico" data-icon="check"></span>
+      <span id="toastText"></span>
+    </div>
+
+    <aside class="update-notice" id="updateNotice" aria-live="polite" aria-atomic="true">
+      <div class="update-notice-head">
+        <span class="update-mark ico" data-icon="download"></span>
+        <div class="update-copy">
+          <strong id="updateTitle">Доступно обновление</strong>
+          <span id="updateMessage">Можно установить новую версию Section Eight Clean.</span>
+        </div>
+        <button class="update-dismiss" id="updateLater" type="button" aria-label="Позже">×</button>
+      </div>
+      <div class="update-progress" id="updateProgress" hidden>
+        <div class="update-progress-track"><span id="updateProgressFill"></span></div>
+        <span id="updateProgressLabel">0%</span>
+      </div>
+      <div class="update-actions" id="updateActions">
+        <button class="btn btn-ghost" id="updateSkip" type="button">Позже</button>
+        <button class="btn btn-primary" id="updateAction" type="button">Обновить</button>
+      </div>
+    </aside>
+  </div>
+
+  <script src="icons.js"></script>
+  <script src="renderer.js"></script>
+</body>
+</html>
