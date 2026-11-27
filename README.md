@@ -4,7 +4,7 @@
 
 ## Установка
 
-Скачайте `Section.Eight.Clean-Setup-<версия>.exe` из [последнего релиза](https://github.com/shroudesu/section-eight-clean/releases/latest) и запустите установщик. Для portable-сборки используйте `Section.Eight.Clean-Portable-<версия>.exe`.
+Скачайте `Section-Eight-Clean-Setup-<версия>.exe` из [последнего релиза](https://github.com/shroudesu/section-eight-clean/releases/latest) и запустите установщик. Для portable-сборки используйте `Section-Eight-Clean-<версия>.exe`.
 
 Установленная версия проверяет GitHub Releases после запуска. Если доступна новая версия, приложение покажет сообщение; загрузка и перезапуск начинаются только после выбора пользователя. Автообновление работает для версии, установленной через NSIS. Portable-сборка обновляется вручную.
 
