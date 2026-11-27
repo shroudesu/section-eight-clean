@@ -13,7 +13,7 @@
     "start": "electron .",
     "dist": "electron-builder --win --x64",
     "pack": "electron-builder --dir",
-    "release": "electron-builder --win --x64 --publish always"
+    "release": "electron-builder --win --x64 --publish never"
   },
   "build": {
     "appId": "com.sectioneight.clean",
@@ -42,6 +42,7 @@
       "assets/wallpaper.jpg"
     ],
     "win": {
+      "artifactName": "Section-Eight-Clean-${version}.${ext}",
       "icon": "assets/newlogo.ico",
       "requestedExecutionLevel": "requireAdministrator",
       "target": [
@@ -64,6 +65,7 @@
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "shortcutName": "Section Eight Clean",
+      "artifactName": "Section-Eight-Clean-Setup-${version}.${ext}",
       "installerIcon": "assets/newlogo.ico",
       "uninstallerIcon": "assets/newlogo.ico",
       "installerHeader": "build/installerHeader.bmp",
